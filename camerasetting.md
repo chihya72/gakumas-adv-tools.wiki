@@ -217,77 +217,7 @@ JSON 格式的相机配置，包含焦距、裁剪平面、空间变换和景深
 
 **用途**：场景转换、多角度拍摄、视觉变化
 
-### 示例 4: 遮挡剔除优化
-
-```
-[camerasetting 
-  setting=\{
-    "focalLength":30.0,
-    "nearClipPlane":0.1,
-    "farClipPlane":1000.0,
-    "useOcclusionCulling":true,
-    "transform":\{
-      "position":\{"x":2.7,"y":1.3,"z":-3.62\},
-      "rotation":\{"x":2.0,"y":-41.6,"z":0.0\},
-      "scale":\{"x":1.0,"y":1.0,"z":1.0\}
-    \},
-    "dofSetting":\{
-      "active":false,
-      "focalPoint":4.0,
-      "fNumber":4.0,
-      "maxBlurSpread":3.0
-    \}
-  \} 
-  clip=\{"_startTime":0.0,...\}
-]
-```
-
-**效果**：启用遮挡剔除，提升渲染性能。
-
-**用途**：复杂场景优化
-
-## 📊 setting 详解
-
-### 常见镜头模式
-
-**正面全景镜头**：
-```json
-{
-  "focalLength": 30.0,
-  "transform": {
-    "position": {"x": 0.0, "y": 1.3, "z": 1.6},
-    "rotation": {"x": 2.0, "y": 180.0, "z": 0.0}
-  },
-  "dofSetting": {"active": false}
-}
-```
-**适用场景**：场景开场、环境展示、多人对话
-
-**正面特写镜头**：
-```json
-{
-  "focalLength": 55.0,
-  "transform": {
-    "position": {"x": 0.0, "y": 1.37, "z": 1.7},
-    "rotation": {"x": 2.0, "y": 180.0, "z": 0.0}
-  },
-  "dofSetting": {"active": true, "focalPoint": 2.0, "fNumber": 3.0}
-}
-```
-**适用场景**：重要对话、表情特写、情感表达
-
-**侧面观察镜头**：
-```json
-{
-  "focalLength": 30.0,
-  "transform": {
-    "position": {"x": -0.88, "y": 1.3, "z": 3.55},
-    "rotation": {"x": 2.0, "y": 145.8, "z": 0.0}
-  },
-  "dofSetting": {"active": false}
-}
-```
-**适用场景**：场景转换、角度变化、动态视角
+## 详解
 
 ### 镜头模式对比表
 
