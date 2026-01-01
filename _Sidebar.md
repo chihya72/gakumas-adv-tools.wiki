@@ -12,7 +12,7 @@
 
 ### 核心命令
 - [actorlayoutgroup](actorlayoutgroup) - 角色布局与定位
-- [camerasetting](camerasetting) - 镜头设置 🚧 TODO
+- [camerasetting](camerasetting) - 相机设置
 - [message](message) - 对话文本 🚧 TODO
 - [voice](voice) - 语音播放 🚧 TODO
 
