@@ -2,7 +2,7 @@
 
 `actorlayoutgroup` 是 ADV 脚本中的布局命令，用于**让已定义的角色出现在场景中，并配置其位置、旋转和缩放**。角色ID必须先通过 `actorgroup` 命令定义后才能使用。
 
-## 📖 命令格式
+## 命令格式
 
 ```
 [actorlayoutgroup 
@@ -14,7 +14,7 @@
 ]
 ```
 
-## 🎯 核心概念
+## 核心概念
 
 ### 工作流程
 
@@ -48,7 +48,7 @@
 - `[actordisabletalk]` - 禁用对话动画
 - `[actoreyeblink]` - 眨眼动画
 
-## 🧩 参数详解
+## 参数详解
 
 ### layouts - 布局数组
 
@@ -240,7 +240,7 @@ JSON 格式的3D变换参数，定义角色在场景中的**位置**、**旋转*
 
 **效果**：角色位置在不同时间点可以被重新定义，配合 `actortween` 可实现平滑过渡。
 
-## 🎨 实战技巧
+## 实战技巧
 
 ### 1. 快速调整角色位置
 
@@ -290,7 +290,7 @@ transform=\{"position":\{"x":0.02,"y":0.0,"z":2.73\}
 
 这在镜头切换或场景转换时很常见。
 
-## ⚠️ 注意事项
+## 注意事项
 
 1. **ID定义顺序**：必须先通过 `actorgroup` 定义角色ID，再使用 `actorlayoutgroup` 让角色出现
 2. **JSON转义**：在 ADV 脚本中，JSON 的 `{` 需要转义为 `\{`，`}` 转义为 `\}`
@@ -300,7 +300,7 @@ transform=\{"position":\{"x":0.02,"y":0.0,"z":2.73\}
 6. **duration通常为0**：布局变化通常是瞬时的（`_duration: 0.0`），平滑移动应使用 `actortween`
 7. **不出现的角色**：只在 `actorgroup` 中定义但未使用 `actorlayoutgroup` 的角色不会显示在场景中
 
-## 🔗 相关命令
+## 相关命令
 
 - `[actorgroup]` - 加载角色模型（必须在 `actorlayoutgroup` 之前）
 - `[actortween]` - 角色位置/旋转的平滑补间动画
@@ -308,13 +308,13 @@ transform=\{"position":\{"x":0.02,"y":0.0,"z":2.73\}
 - `[actormotion]` - 角色动作（使用 `id` 参数引用）
 - `[actorfacialoverridemotion]` - 面部表情（使用 `id` 参数引用）
 
-## 📚 相关资源
+## 相关资源
 
 - [actorfacialoverridemotion](actorfacialoverridemotion) - 面部表情覆盖命令
 - [actormotion 文档](actormotion) - 角色动作系统
 - [ADV脚本命令总览](ADV命令总览) - 所有命令列表
 
-## 💡 实验探索
+## 实验探索
 
 ### 常见位置预设
 

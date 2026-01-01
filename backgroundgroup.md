@@ -1,8 +1,6 @@
-# BackgroundGroup - 背景组
+# backgroundgroup - 背景组
 
-## 概述
-
-`backgroundgroup` 是 ADV 场景中用于定义和管理背景资源的指令。它在每个场景文件的开头声明，用于加载该场景中会用到的所有背景资源。
+`backgroundgroup` 是 ADV 场景中用于**定义和管理背景资源**的指令。它在每个场景文件的开头声明，用于加载该场景中会用到的所有背景资源。
 
 ## 语法结构
 
@@ -10,18 +8,25 @@
 [backgroundgroup backgrounds=[background id=背景ID src=背景资源路径] backgrounds=[background id=背景ID src=背景资源路径] ...]
 ```
 
-### 参数说明
+## 参数详解
 
-| 参数 | 类型 | 必需 | 说明 |
-|------|------|------|------|
-| `backgrounds` | Array | 是 | 背景资源数组，可以包含一个或多个 `background` 对象 |
+### backgrounds - 背景数组
 
-### Background 对象参数
+包含一个或多个 `background` 配置，每个配置定义一个背景。
 
-| 参数 | 类型 | 必需 | 说明 |
-|------|------|------|------|
-| `id` | String | 是 | 自定义的唯一标识符，用于后续命令引用该背景 |
-| `src` | String | 是 | 背景资源的路径，指向实际的背景图片/模型资源 |
+### background 子参数
+
+#### id - 背景标识符
+
+自定义的唯一标识符，用于后续命令引用该背景。
+
+**注意**：同一场景内ID必须唯一。
+
+**常见ID命名**：`bg1`、`bg2`（通用标识）、`P`（主要背景）、`corridor`、`station`（使用场景名称）等。
+
+#### src - 背景资源路径
+
+指向实际的背景图片/模型资源。
 
 ## 背景类型
 
@@ -103,7 +108,9 @@
 [backgroundgroup backgrounds=[background id=kichi src=env_2d_adv_other-howling-over-the-world-base-00-night] backgrounds=[background id=room src=env_2d_adv_other-howling-over-the-world-base-01-night] backgrounds=[background id=haikyo src=env_2d_adv_other-howling-over-the-world-street-00-night]]
 ```
 
-## 背景ID命名规范
+## 实战技巧
+
+### 1. 背景ID命名
 
 背景ID可以自定义，常见的命名模式：
 - `bg1`, `bg2` - 通用标识
@@ -112,7 +119,7 @@
 
 **注意**：同一场景中每个背景的ID必须唯一。
 
-## 背景资源路径规则
+### 2. 背景资源路径规则
 
 背景资源路径遵循以下命名模式：
 
@@ -120,7 +127,7 @@
 env_[维度]_adv_[位置类型]-[具体位置]-[变体]-[时间]
 ```
 
-### 路径组成部分
+**路径组成部分**：
 
 | 部分 | 说明 | 可选值 |
 |------|------|--------|
@@ -130,7 +137,7 @@ env_[维度]_adv_[位置类型]-[具体位置]-[变体]-[时间]
 | 变体 | 同场景不同版本 | `00`, `01` 等 |
 | 时间 | 时间段 | `noon`, `night` 等 |
 
-### 示例解析
+**示例解析**：
 
 | 资源路径 | 维度 | 类型 | 位置 | 变体 | 时间 | 说明 |
 |----------|------|------|------|------|------|------|
@@ -139,11 +146,11 @@ env_[维度]_adv_[位置类型]-[具体位置]-[变体]-[时间]
 | `env_2d_adv_outschool-station-00-noon` | 2D | 校外 | 车站 | 00 | 正午 | 校外车站 |
 | `env_2d_adv_other-sky-00-noon` | 2D | 特殊 | 天空 | 00 | 正午 | 天空背景 |
 
-## 与其他指令的配合
+## 与其他命令的配合
 
 ### backgroundsetting
 
-在场景中切换或调整背景时使用 `backgroundsetting` 指令：
+在场景中切换或调整背景时使用：
 
 ```
 [backgroundsetting id=station setting={"position":{"x":0.0,"y":0.0},"scale":{"x":1.0,"y":1.0},"angle":0.0} clip={...}]
@@ -160,7 +167,7 @@ env_[维度]_adv_[位置类型]-[具体位置]-[变体]-[时间]
 [fade from=1 to=0 clip={...}]
 ```
 
-## 使用注意事项
+## 注意事项
 
 1. **预加载所有背景**：在场景开始时，通过 `backgroundgroup` 预加载所有会用到的背景资源
 2. **ID唯一性**：同一场景中，每个背景的 `id` 必须唯一
@@ -190,13 +197,13 @@ env_[维度]_adv_[位置类型]-[具体位置]-[变体]-[时间]
 [backgroundgroup backgrounds=[background id=dream src=env_2d_adv_other-dream-00-noon] backgrounds=[background id=sky src=env_2d_adv_other-sky-00-noon]]
 ```
 
-## 相关指令
+## � 相关命令
 
-- [backgroundsetting](backgroundsetting.md) - 背景设置和切换
-- [fade](fade.md) - 淡入淡出效果
-- [camerasetting](camerasetting.md) - 相机设置（3D场景）
+- [backgroundsetting](backgroundsetting) - 背景设置和切换
+- [fade](fade) - 淡入淡出效果
+- [camerasetting](camerasetting) - 相机设置（3D场景）
 
-## 参考资料
+## �📚 参考资料
 
 - 查看实际场景文件了解更多背景使用示例
 - 完整的背景资源列表可以通过扫描 `gakumas-data/data/` 目录获取

@@ -1,16 +1,16 @@
 **学マス ADV 脚本工具 Wiki**
 
-## 📚 入门
+## 入门
 - [首页](Home)
 - [快速开始](快速开始)
 - [项目架构](项目架构) 🚧 TODO
 
-## 📖 命令参考
-### 资源定义 🎯
+## 命令参考
+### 资源定义
 - [actorgroup](actorgroup) - 角色定义与模型加载
 - [backgroundgroup](backgroundgroup) - 背景场景组
 
-### 核心命令 ⭐
+### 核心命令
 - [actorlayoutgroup](actorlayoutgroup) - 角色布局与定位
 - [camerasetting](camerasetting) - 镜头设置 🚧 TODO
 - [message](message) - 对话文本 🚧 TODO
@@ -36,18 +36,18 @@
 - [seplay](seplay) - 音效播放 🚧 TODO
 - [envseplay](envseplay) / [envsestop](envsestop) - 环境音效 🚧 TODO
 
-## 📊 数据参考
+## 数据参考
 - [表情 Index 参考表](表情-Index-参考表)
 - [动作列表](动作列表) 🚧 TODO
 - [角色 ID 对照表](角色ID对照表) 🚧 TODO
 - [场景资源列表](场景资源列表) 🚧 TODO
 
-## 💡 实战教程
+## 实战教程
 - [表情编辑实战](表情编辑实战) 🚧 TODO
 - [时间轴编辑技巧](时间轴编辑技巧) 🚧 TODO
 - [对话脚本编写](对话脚本编写) 🚧 TODO
 
-## 🔧 工具使用
+## 工具使用
 - [Parser 使用指南](Parser使用指南)
 - [Editor 开发者文档](Editor开发者文档)
 - [Database API](Database-API)

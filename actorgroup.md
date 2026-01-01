@@ -2,20 +2,13 @@
 
 `actorgroup` 是 ADV 脚本中的**核心角色定义命令**，用于**定义角色ID并加载角色的3D模型资源**（包括身体、面部、发型）。这是使用任何角色相关命令的前提条件。
 
-## 📖 命令格式
+## 语法结构
 
 ```
-[actorgroup 
-  actors=[actor 
-    id=角色ID 
-    body=身体模型 
-    face=面部模型 
-    hair=发型模型
-  ]
-]
+[actorgroup actors=[actor id=角色ID body=身体模型 face=面部模型 hair=发型模型] actors=[actor id=角色ID body=身体模型 face=面部模型 hair=发型模型] ...]
 ```
 
-## 🎯 核心概念
+## 核心概念
 
 ### 角色定义流程
 
@@ -33,11 +26,11 @@
 
 ### 命令职责
 
-- ✅ **actorgroup 负责**：定义角色ID、加载3D模型资源
-- ✅ **actorlayoutgroup 负责**：让角色出现、设置位置和朝向
-- ✅ **其他命令负责**：控制角色的动作、表情、语音等
+- **actorgroup 负责**：定义角色ID、加载3D模型资源
+- **actorlayoutgroup 负责**：让角色出现、设置位置和朝向
+- **其他命令负责**：控制角色的动作、表情、语音等
 
-## 🧩 参数详解
+## 参数详解
 
 ### actors - 角色数组
 
@@ -124,7 +117,7 @@ mdl_chr_hrnm-cstm-0094_hair    # 姬崎莉波 - 特殊发型 0094
 
 **混搭使用**：任何角色的发型都可以用在其他角色身上（如 `id=fktn` 但使用 `mdl_chr_hmsz-base-0000_hair`）。
 
-## 💡 使用示例
+## 使用示例
 
 ### 示例 1: 单角色场景
 
@@ -227,7 +220,7 @@ mdl_chr_hrnm-cstm-0094_hair    # 姬崎莉波 - 特殊发型 0094
 
 **效果**：咲季和佑芽穿着训练服（可能在训练场景中使用）。
 
-## 🎨 实战技巧
+## 实战技巧
 
 ### 1. 快速更换服装
 
@@ -293,7 +286,7 @@ body=mdl_chr_fktn-schl-0000_body
 [actormotion id=fktn ...]  # 使用同一 ID
 ```
 
-## ⚠️ 注意事项
+## 注意事项
 
 1. **定义顺序**：`actorgroup` 必须在任何使用该角色的命令之前定义
 2. **ID唯一性**：同一场景中不能有重复的角色ID
@@ -303,13 +296,13 @@ body=mdl_chr_fktn-schl-0000_body
 6. **不可省略参数**：body、face、hair 三个参数都必须提供
 7. **角色不显示**：定义了 `actorgroup` 但未使用 `actorlayoutgroup` 的角色不会出现在场景中
 
-## 🔗 相关命令
+## 相关命令
 
 **前置命令**：
 - `[backgroundgroup]` - 背景场景（通常在 actorgroup 之前）
 
 **后续命令**（按使用顺序）：
-- `[actorlayoutgroup]` - 让角色出现并设置位置 ⭐ **必须**
+- `[actorlayoutgroup]` - 让角色出现并设置位置 **必须**
 - `[actormotion]` - 控制角色动作
 - `[actorfacialmotion]` - 控制面部表情动画
 - `[actorfacialoverridemotion]` - 覆盖面部表情
@@ -320,14 +313,14 @@ body=mdl_chr_fktn-schl-0000_body
 - `[message]` - 对话文本（引用角色名称）
 - `[voice]` - 语音播放（使用 actorId）
 
-## 📚 相关资源
+## 相关资源
 
 - [actorlayoutgroup](actorlayoutgroup) - 角色布局与定位
 - [actorfacialoverridemotion](actorfacialoverridemotion) - 面部表情覆盖
 - [Database API](Database-API) - 查询可用模型资源
 - [ADV命令总览](ADV命令总览) - 所有命令列表
 
-## 💡 模型命名规范总结
+## 模型命名规范总结
 
 | 组件 | 格式 | 示例 |
 |------|------|------|
@@ -344,32 +337,32 @@ body=mdl_chr_fktn-schl-0000_body
 
 **混搭支持**：所有模型资源都存储在 Unity asset 中，body、face、hair 可以跨角色混搭使用。
 
-## 🔍 调试技巧
+## 调试技巧
 
 ### 问题：角色未显示
 
 **可能原因**：
-1. ❌ 未定义 `actorlayoutgroup`（只定义了 actorgroup）
-2. ❌ 模型名称拼写错误
-3. ❌ 模型资源不存在于游戏文件中
-4. ❌ ID在后续命令中使用错误
+1. 未定义 `actorlayoutgroup`（只定义了 actorgroup）
+2. 模型名称拼写错误
+3. 模型资源不存在于游戏文件中
+4. ID在后续命令中使用错误
 
 **解决方案**：
 ```
 # 确保流程完整
-[actorgroup actors=[actor id=fktn ...]]          # ✅ 定义
-[actorlayoutgroup layouts=[actorlayout id=fktn ...]] # ✅ 布局
-[actormotion id=fktn ...]                        # ✅ 控制
+[actorgroup actors=[actor id=fktn ...]]          # 定义
+[actorlayoutgroup layouts=[actorlayout id=fktn ...]] # 布局
+[actormotion id=fktn ...]                        # 控制
 ```
 
 ### 问题：角色ID冲突
 
 **错误示例**：
 ```
-[actorgroup actors=[actor id=char1 ...] actors=[actor id=char1 ...]]  # ❌ 重复ID
+[actorgroup actors=[actor id=char1 ...] actors=[actor id=char1 ...]]  # 重复ID
 ```
 
 **正确示例**：
 ```
-[actorgroup actors=[actor id=char1 ...] actors=[actor id=char2 ...]]  # ✅ 唯一ID
+[actorgroup actors=[actor id=char1 ...] actors=[actor id=char2 ...]]  # 唯一ID
 ```
