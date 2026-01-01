@@ -2,7 +2,7 @@
 
 `actorfacialoverridemotion` 是 ADV 脚本中最重要的命令之一，用于**实时覆盖和控制角色面部表情**。
 
-## 命令格式
+## 语法结构
 
 ```
 [actorfacialoverridemotion 
@@ -12,7 +12,7 @@
 ]
 ```
 
-## 核心参数
+## 参数详解
 
 ### id - 角色标识符
 
