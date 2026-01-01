@@ -156,7 +156,9 @@ env_[维度]_adv_[位置类型]-[具体位置]-[变体]-[时间]
 [backgroundsetting id=station setting={"position":{"x":0.0,"y":0.0},"scale":{"x":1.0,"y":1.0},"angle":0.0} clip={...}]
 ```
 
-这里的 `id` 参数必须对应 `backgroundgroup` 中定义的背景ID。
+这里的 `id` 参数必须对应 `backgroundgroup` 中定义的背景ID。`clip` 参数控制切换的时间轴，详见 [Clip 时间轴格式](Clip时间轴格式)。
+
+**时间轴特点**：backgroundsetting 的 `clip._duration` 通常为 **0**（瞬时切换），`_startTime` 根据剧情时间点设置。
 
 ### fade
 
@@ -166,6 +168,10 @@ env_[维度]_adv_[位置类型]-[具体位置]-[变体]-[时间]
 [backgroundgroup backgrounds=[background id=bg1 src=env_3d_adv_classroom-00-00-noon]]
 [fade from=1 to=0 clip={...}]
 ```
+
+`clip` 参数控制淡入淡出的时间轴，详见 [Clip 时间轴格式](Clip时间轴格式)。
+
+**时间轴特点**：fade 的 `clip._duration` 通常为 **0.5 或 0.8 秒**（渐变过程需要时间），场景开头的淡入通常使用 `_startTime: 0.0, _duration: 0.8`。
 
 ## 注意事项
 
