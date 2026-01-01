@@ -5,11 +5,7 @@
 ## 语法结构
 
 ```
-[actorfacialoverridemotion 
-  id=角色ID 
-  setting=\{JSON配置\} 
-  clip=\{时间轴配置\}
-]
+[actorfacialoverridemotion id=角色ID setting=\{JSON配置\} clip=\{时间轴配置\}]
 ```
 
 ## 参数详解
@@ -50,17 +46,9 @@ JSON 格式的表情配置，主要包含 `faceModels` 数组。
 
 ### clip - 时间轴配置
 
-控制表情动画的时间和缓动效果。**所有带时间轴的命令都使用统一的 Clip 格式。**
+控制表情动画的时间和过渡效果。**所有带时间轴的命令都使用统一的 Clip 格式。**
 
 > 📖 **详细文档**：[Clip 时间轴格式](Clip时间轴格式) - 包含完整的属性说明、使用模式和实现示例
-
-#### 关键参数
-- `_startTime`: 开始时间（秒）
-- `_duration`: 持续时间（秒）
-- `_easeInDuration`: 淡入时间（秒）
-- `_easeOutDuration`: 淡出时间（秒）
-
-💡 除了上述 4 个常用参数外，clip 还支持混合持续时间 (`_blendInDuration`/`_blendOutDuration`)、缓动类型 (`_mixInEaseType`/`_mixOutEaseType`)、时间缩放 (`_timeScale`) 等高级参数。详见 [Clip 时间轴格式](Clip时间轴格式)。
 
 ## 💡 使用示例
 

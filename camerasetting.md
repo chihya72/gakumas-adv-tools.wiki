@@ -125,19 +125,11 @@ JSON 格式的相机配置，包含焦距、裁剪平面、空间变换和景深
 
 ### clip - 时间轴配置
 
-控制相机切换的时机和过渡效果。**所有带时间轴的命令都使用统一的 Clip 格式。**
+控制相机切换的时间和过渡效果。**所有带时间轴的命令都使用统一的 Clip 格式。**
 
 > 📖 **详细文档**：[Clip 时间轴格式](Clip时间轴格式) - 包含完整的属性说明、使用模式和实现示例
 
-#### 关键参数
-- `_startTime`: 开始时间（秒）
-- `_duration`: 持续时间（秒）
-- `_easeInDuration`: 淡入时间（秒）
-- `_easeOutDuration`: 淡出时间（秒）
-
-> 📊 **实际数据**: 根据对82个实际脚本中camerasetting命令的统计，**相机的`_duration`都是0.0**。且第一个camerasetting命令使用`_startTime:0.0`，即场景开始时立即建立初始视角。
-
-💡 除了上述 4 个常用参数外，clip 还支持混合持续时间 (`_blendInDuration`/`_blendOutDuration`)、缓动类型 (`_mixInEaseType`/`_mixOutEaseType`)、时间缩放 (`_timeScale`) 等高级参数。详见 [Clip 时间轴格式](Clip时间轴格式)。
+> 根据对82个实际脚本中camerasetting命令的统计，**相机的`_duration`都是0.0**。且第一个camerasetting命令使用`_startTime:0.0`，即场景开始时立即建立初始视角。
 
 ## 💡 使用示例
 
