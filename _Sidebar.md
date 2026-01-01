@@ -8,7 +8,7 @@
 ## 📖 命令参考
 ### 资源定义 🎯
 - [actorgroup](actorgroup) - 角色定义与模型加载
-- [backgroundgroup](backgroundgroup) - 背景场景组 🚧 TODO
+- [backgroundgroup](backgroundgroup) - 背景场景组
 
 ### 核心命令 ⭐
 - [actorlayoutgroup](actorlayoutgroup) - 角色布局与定位
