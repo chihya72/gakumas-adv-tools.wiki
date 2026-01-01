@@ -6,25 +6,38 @@
 - [项目架构](项目架构) 🚧 TODO
 
 ## 📖 命令参考
-### 核心命令
-- [actorfacialoverridemotion](actorfacialoverridemotion) - 面部表情覆盖
-- [actormotion](actormotion) - 角色动作 🚧 TODO
-- [actorfacialmotion](actorfacialmotion) - 面部动作 🚧 TODO
-- [camerasetting](camerasetting) - 镜头设置 🚧 TODO
-- [message](message) - 对话消息 🚧 TODO
+### 资源定义 🎯
+- [actorgroup](actorgroup) - 角色定义与模型加载
+- [backgroundgroup](backgroundgroup) - 背景场景组 🚧 TODO
 
-### 场景与布局
-- [backgroundsetting](backgroundsetting) - 背景设置 🚧 TODO
-- [actorlayoutgroup](actorlayoutgroup) - 角色布局 🚧 TODO
+### 核心命令 ⭐
+- [actorlayoutgroup](actorlayoutgroup) - 角色布局与定位
+- [camerasetting](camerasetting) - 镜头设置 🚧 TODO
+- [message](message) - 对话文本 🚧 TODO
+- [voice](voice) - 语音播放 🚧 TODO
+
+### 角色控制
+- [actormotion](actormotion) - 角色动作 🚧 TODO
+- [actorfacialmotion](actorfacialmotion) - 面部表情动画 🚧 TODO
+- [actorfacialoverridemotion](actorfacialoverridemotion) - 面部表情覆盖
+- [actortween](actortween) - 角色补间动画 🚧 TODO
+- [actoradditivemotion](actoradditivemotion) - 角色叠加动画 🚧 TODO
+- [actordisabletalk](actordisabletalk) - 禁用对话动画 🚧 TODO
+- [actoreyeblink](actoreyeblink) - 眨眼动画 🚧 TODO
+
+### 场景效果
 - [fade](fade) - 淡入淡出 🚧 TODO
+- [transition](transition) - 场景过渡 🚧 TODO
+- [shake](shake) - 震动效果 🚧 TODO
 
 ### 音频控制
-- [bgmplay](bgmplay) - 背景音乐 🚧 TODO
-- [voice](voice) - 语音 🚧 TODO
-- [se](se) - 音效 🚧 TODO
+- [voice](voice) - 语音播放 🚧 TODO
+- [bgmplay](bgmplay) / [bgmstop](bgmstop) - 背景音乐 🚧 TODO
+- [seplay](seplay) - 音效播放 🚧 TODO
+- [envseplay](envseplay) / [envsestop](envsestop) - 环境音效 🚧 TODO
 
 ## 📊 数据参考
-- [表情 Index 参考表](表情-Index-参考表) ⭐
+- [表情 Index 参考表](表情-Index-参考表)
 - [动作列表](动作列表) 🚧 TODO
 - [角色 ID 对照表](角色ID对照表) 🚧 TODO
 - [场景资源列表](场景资源列表) 🚧 TODO

@@ -15,11 +15,20 @@
 ## 🎯 核心参数
 
 ### id - 角色标识符
-指定要控制的角色，常见角色ID：
-- `amao` - 月村手毬（天央）
-- `fktn` - 藤田琴音
-- `hmsz` - 姫崎莉波
-- 等等...
+
+指定要控制的角色。该ID是通过 `actorgroup` 命令定义的标识符，需要先定义后才能使用。
+
+**工作流程**：
+1. 使用 `[actorgroup]` 命令定义角色ID并加载3D模型（如 `amao`、`fktn` 等）
+2. 使用 `[actorlayoutgroup]` 命令让角色出现在场景中
+3. 在 `message`、`voice`、`motion`、`actorfacialoverridemotion` 等命令中使用该ID
+
+**常见自定义ID示例**：
+- `amao` - 通常用于有村麻央
+- `fktn` - 通常用于藤田琴音
+- `hmsz` - 通常用于秦谷美铃
+- `hrnm` - 通常用于姬崎莉波
+- 等等...（具体ID名称在 `actorgroup` 中定义）
 
 ### setting - 表情设置
 
