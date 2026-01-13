@@ -21,9 +21,13 @@
 
 ### 角色控制
 - [actormotion](actormotion) - 角色动作控制
+- [actoradditivemotion](actoradditivemotion) - 角色附加动作
 - [actorfacialmotion](actorfacialmotion) - 角色表情动画
 - [actorfacialoverridemotion](actorfacialoverridemotion) - 面部表情覆盖
 - [voice](voice) - 语音播放命令
+
+### 音频控制
+- [bgm](bgm) - BGM 音乐控制（播放/停止）
 
 ### 场景效果
 - [fade](fade) - 淡入淡出控制
