@@ -294,20 +294,6 @@ transform=\{"position":\{"x":0.02,"y":0.0,"z":2.73\}
 6. **duration通常为0**：布局变化通常是瞬时的（`_duration: 0.0`），平滑移动应使用 `actortween`
 7. **不出现的角色**：只在 `actorgroup` 中定义但未使用 `actorlayoutgroup` 的角色不会显示在场景中
 
-## 相关命令
-
-- `[actorgroup]` - 加载角色模型（必须在 `actorlayoutgroup` 之前）
-- `[actortween]` - 角色位置/旋转的平滑补间动画
-- `[camerasetting]` - 相机位置和角度（与角色布局配合使用）
-- `[actormotion]` - 角色动作（使用 `id` 参数引用）
-- `[actorfacialoverridemotion]` - 面部表情（使用 `id` 参数引用）
-
-## 相关资源
-
-- [actorfacialoverridemotion](actorfacialoverridemotion) - 面部表情覆盖命令
-- [actormotion 文档](actormotion) - 角色动作系统
-- [ADV脚本命令总览](ADV命令总览) - 所有命令列表
-
 ## 实验探索
 
 ### 常见位置预设
@@ -326,3 +312,17 @@ transform=\{"position":\{"x":0.02,"y":0.0,"z":2.73\}
 2. **旋转角度**：以 15 度为步长调整 rotation.y
 3. **测试多角色**：先设置两个角色对称布局，再逐步调整
 4. **参考现有脚本**：在 `gakumas-data/data/` 中搜索类似场景
+
+## 相关命令
+
+- [actorgroup](actorgroup) - 加载角色模型（必须在 `actorlayoutgroup` 之前）
+- [actortween](actortween) - 角色位置/旋转的平滑补间动画
+- [camerasetting](camerasetting) - 相机位置和角度（与角色布局配合使用）
+- [actormotion](actormotion) - 角色动作（使用 `id` 参数引用）
+- [actorfacialoverridemotion](actorfacialoverridemotion) - 面部表情（使用 `id` 参数引用）
+
+## 相关资源
+
+- [actorfacialoverridemotion](actorfacialoverridemotion) - 面部表情覆盖命令
+- [actormotion 文档](actormotion) - 角色动作系统
+- [ADV脚本命令总览](ADV命令总览) - 所有命令列表

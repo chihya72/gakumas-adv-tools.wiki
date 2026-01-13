@@ -88,7 +88,7 @@ JSON 格式的表情配置，主要包含 `faceModels` 数组。
 
 **效果**: index 20 使用 -1.0 可能表示"禁止眨眼"或反向效果。
 
-## 📊 faceModels 详解
+## faceModels 详解
 
 ### 单个面部表情
 
@@ -190,6 +190,16 @@ JSON 格式的表情配置，主要包含 `faceModels` 数组。
 3. **index 范围**：已知 index 范围 0-73+，共 46 个有效值
 4. **时间连续性**：表情动画的 `_startTime` 应与时间轴其他元素协调
 5. **角色差异**：不同角色的同一 index 可能略有差异（面部模型不同）
+
+## 相关命令
+
+- [actorgroup](actorgroup) - 定义角色ID并加载模型（必须在使用表情命令之前）
+- [actorlayoutgroup](actorlayoutgroup) - 让角色出现在场景中
+- [actormotion](actormotion) - 角色动作控制
+- [actorfacialmotion](actorfacialmotion) - 面部表情动画（与 override 不同）
+- [actoreyeblink](actoreyeblink) - 眨眼动画控制
+- [message](message) - 对话文本（常与表情配合）
+- [voice](voice) - 语音播放（使用 actorId 参数）
 
 ## 相关资源
 

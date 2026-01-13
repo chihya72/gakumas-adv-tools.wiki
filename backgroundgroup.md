@@ -65,9 +65,9 @@
 - `env_2d_adv_other-sky-00-noon` - 天空场景
 - `env_2d_adv_other-howling-over-the-world-*` - 特殊事件背景（如"世界尽头"系列）
 
-## 使用示例
+## 💡 使用示例
 
-### 单一背景场景
+### 示例 1: 单一背景场景
 
 最简单的情况，场景只使用一个背景：
 
@@ -79,7 +79,7 @@
 - 定义了一个ID为 `bg1` 的背景
 - 使用的是学校庭院的3D场景（正午时分）
 
-### 多背景场景
+### 示例 2: 多背景场景
 
 当场景需要切换多个背景时，可以在开头一次性声明所有背景：
 
@@ -92,7 +92,7 @@
 - 分别为走廊、车站和水族馆
 - 后续可以通过 `backgroundsetting` 指令切换这些背景
 
-### 带动画背景的场景
+### 示例 3: 带动画背景的场景
 
 某些场景可能包含需要动画效果的背景：
 
@@ -100,7 +100,7 @@
 [backgroundgroup backgrounds=[background id=P src=env_3d_adv_classroom-00-00-noon] backgrounds=[background id=animate src=env_2d_adv_other-autograph-session-00-noon]]
 ```
 
-### 复杂多场景示例
+### 示例 4: 复杂多场景示例
 
 特殊事件中可能使用多个背景来构建复杂场景：
 
@@ -145,6 +145,66 @@ env_[维度]_adv_[位置类型]-[具体位置]-[变体]-[时间]
 | `env_2d_adv_dormitory-hmszroom-00-night` | 2D | 宿舍 | 美铃房间 | 00 | 夜晚 | 美铃宿舍夜景 |
 | `env_2d_adv_outschool-station-00-noon` | 2D | 校外 | 车站 | 00 | 正午 | 校外车站 |
 | `env_2d_adv_other-sky-00-noon` | 2D | 特殊 | 天空 | 00 | 正午 | 天空背景 |
+
+## 实战技巧
+
+### 1. 背景ID命名
+
+背景ID可以自定义，常见的命名模式：
+- `bg1`, `bg2` - 通用标识
+- `P` - 主要背景
+- `corridor`, `station` - 使用场景名称
+
+**注意**：同一场景中每个背景的ID必须唯一。
+
+### 2. 背景资源路径规则
+
+背景资源路径遵循以下命名模式：
+
+```
+env_[维度]_adv_[位置类型]-[具体位置]-[变体]-[时间]
+```
+
+**路径组成部分**：
+
+| 部分 | 说明 | 可选值 |
+|------|------|--------|
+| 维度 | 场景类型 | `2d`, `3d` |
+| 位置类型 | 场景大类 | `classroom`, `dormitory`, `outschool`, `other` |
+| 具体位置 | 详细位置 | 各种场景名称 |
+| 变体 | 同场景不同版本 | `00`, `01` 等 |
+| 时间 | 时间段 | `noon`, `night` 等 |
+
+**示例解析**：
+
+| 资源路径 | 维度 | 类型 | 位置 | 变体 | 时间 | 说明 |
+|----------|------|------|------|------|------|------|
+| `env_3d_adv_classroom-00-00-noon` | 3D | 校内 | 教室 | 00-00 | 正午 | 3D教室场景 |
+| `env_2d_adv_dormitory-hmszroom-00-night` | 2D | 宿舍 | 美铃房间 | 00 | 夜晚 | 美铃宿舍夜景 |
+| `env_2d_adv_outschool-station-00-noon` | 2D | 校外 | 车站 | 00 | 正午 | 校外车站 |
+| `env_2d_adv_other-sky-00-noon` | 2D | 特殊 | 天空 | 00 | 正午 | 天空背景 |
+
+### 3. 常见场景组合
+
+#### 学校内场景
+```
+[backgroundgroup backgrounds=[background id=classroom src=env_3d_adv_classroom-00-00-noon]]
+```
+
+#### 校内到校外的过渡
+```
+[backgroundgroup backgrounds=[background id=gate src=env_2d_adv_dormitory-gate-00-noon] backgrounds=[background id=town src=env_2d_adv_outschool-townstreet-00-night]]
+```
+
+#### 活动场景
+```
+[backgroundgroup backgrounds=[background id=stage src=env_3d_adv_classroom-00-00-noon] backgrounds=[background id=event src=env_2d_adv_other-autograph-session-00-noon]]
+```
+
+#### 特殊剧情场景
+```
+[backgroundgroup backgrounds=[background id=dream src=env_2d_adv_other-dream-00-noon] backgrounds=[background id=sky src=env_2d_adv_other-sky-00-noon]]
+```
 
 ## 与其他命令的配合
 
