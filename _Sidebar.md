@@ -23,6 +23,7 @@
 - [actormotion](actormotion) - 角色动作控制
 - [actorfacialmotion](actorfacialmotion) - 角色表情动画
 - [actorfacialoverridemotion](actorfacialoverridemotion) - 面部表情覆盖
+- [voice](voice) - 语音播放命令
 
 ### 场景效果
 - [fade](fade) - 淡入淡出控制
